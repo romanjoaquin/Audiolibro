@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioLibre - Audiolibros Accesibles para Todos</title>
+    <meta name="description" content="Plataforma de audiolibros completamente accesible, diseñada para personas no videntes con navegación por teclado y compatibilidad con lectores de pantalla.">
+    <meta name="keywords" content="audiolibros, accesibilidad, no videntes, lectores pantalla, WCAG">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="css_styles.css">
+    </head>
+<body>
+    
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <a href="#search" class="skip-link">Ir a búsqueda</a>
+
+    <header>
+        <nav role="navigation" aria-label="Navegación principal">
+            <div class="nav-container">
+                <a href="#" class="logo" aria-label="AudioLibre - Inicio">
+                    <span class="logo-icon" aria-hidden="true">🎧</span>
+                    AudioLibre
+                </a>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#" onclick="showSection('home')" aria-current="page" id="nav-home">Inicio</a></li>
+                    <li><a href="#" onclick="showSection('library')" id="nav-library">Mi Biblioteca</a></li>
+                    <li><a href="#" onclick="showSection('settings')" id="nav-settings">Configuración</a></li>
+                    <li><a href="#" onclick="logout()" id="nav-logout">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <div class="container">
+           
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h1>Bienvenido a AudioLibre</h1>
+                    <p>Tu plataforma de audiolibros completamente accesible. Diseñada especialmente para personas no videntes, con navegación por teclado y compatibilidad total con lectores de pantalla.</p>
+                    <div class="hero-features">
+                        <div class="feature">
+                            <span class="feature-icon" aria-hidden="true">♿</span>
+                            <span>100% Accesible</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon" aria-hidden="true">⌨️</span>
+                            <span>Navegación por Teclado</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon" aria-hidden="true">🔊</span>
+                            <span>Compatible con Lectores</span>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div id="login-form" class="form-section">
+                    <h2>Iniciar Sesión</h2>
+                    <form onsubmit="login(event)" novalidate>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required 
+                                   aria-describedby="email-help email-error"
+                                   placeholder="tu@email.com"
+                                   autocomplete="email">
+                            <div id="email-help" class="help-text">Ingresa tu dirección de correo electrónico</div>
+                            <div id="email-error" class="error-text" role="alert" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Contraseña <span class="required">*</span></label>
+                            <input type="password" id="password" name="password" required
+                                   aria-describedby="password-help password-error"
+                                   autocomplete="current-password">
+                            <div id="password-help" class="help-text">Ingresa tu contraseña</div>
+                            <div id="password-error" class="error-text" role="alert" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                            <button type="button" class="btn btn-secondary" onclick="showRegister()">Crear Cuenta</button>
+                        </div>
+                    </form>
+                </div>
+
+               
+                <div id="register-form" class="form-section" style="display: none;">
+                    <h2>Crear Cuenta Nueva</h2>
+                    <form onsubmit="register(event)" novalidate>
+                        <div class="form-group">
+                            <label for="reg-name">Nombre Completo <span class="required">*</span></label>
+                            <input type="text" id="reg-name" name="name" required
+                                   aria-describedby="name-help name-error"
+                                   autocomplete="name">
+                            <div id="name-help" class="help-text">Ingresa tu nombre completo</div>
+                            <div id="name-error" class="error-text" role="alert" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-email">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="reg-email" name="email" required
+                                   aria-describedby="reg-email-help reg-email-error"
+                                   autocomplete="email">
+                            <div id="reg-email-help" class="help-text">Será tu nombre de usuario</div>
+                            <div id="reg-email-error" class="error-text" role="alert" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-password">Contraseña <span class="required">*</span></label>
+                            <input type="password" id="reg-password" name="password" required
+                                   aria-describedby="reg-password-help reg-password-error"
+                                   autocomplete="new-password">
+                            <div id="reg-password-help" class="help-text">Mínimo 8 caracteres, incluye mayúsculas, minúsculas y números</div>
+                            <div id="reg-password-error" class="error-text" role="alert" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-confirm">Confirmar Contraseña <span class="required">*</span></label>
+                            <input type="password" id="reg-confirm" name="confirmPassword" required
+                                   aria-describedby="confirm-help confirm-error"
+                                   autocomplete="new-password">
+                            <div id="confirm-help" class="help-text">Repite la contraseña anterior</div>
+                            <div id="confirm-error" class="error-text" role="alert" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="accept-terms" name="acceptTerms" required
+                                   aria-describedby="terms-error">
+                            <label for="accept-terms">
+                                Acepto los términos y condiciones y la política de privacidad
+                            </label>
+                            <div id="terms-error" class="error-text" role="alert" aria-live="polite"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+                            <button type="button" class="btn btn-secondary" onclick="showLogin()">Ya tengo cuenta</button>
+                        </div>
+                    </form>
+                </div>
+
+              
+                <div id="main-app" style="display: none;">
+                    
+                    <div class="search-section">
+                        <h2>Buscar Audiolibros</h2>
+                        <div class="search-container">
+                            <div class="search-input-container">
+                                <input type="text" id="search" class="search-input" 
+                                       placeholder="Buscar por título, autor, género, narrador..."
+                                       aria-label="Campo de búsqueda de audiolibros"
+                                       onkeypress="if(event.key==='Enter') searchBooks()"
+                                       autocomplete="off">
+                            </div>
+                            <button onclick="searchBooks()" class="search-btn">
+                                <span aria-hidden="true">🔍</span>
+                                Buscar
+                            </button>
+                        </div>
+                        
+                        <div id="search-results-info" aria-live="polite" class="search-info" style="display: none;"></div>
+                    </div>
+
+                   
+                    <div id="audiobooks-container">
+                        <h2 id="audiobooks-title">Audiolibros Destacados</h2>
+                        
+                        <div id="loading" class="loading" style="display: none;" role="status">
+                            <div class="spinner" aria-label="Cargando"></div>
+                            <p>Cargando audiolibros...</p>
+                        </div>
+                        
+                        <div id="audiobooks" class="audiobooks-grid" role="region" aria-label="Lista de audiolibros"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="library" class="section">
+                <h2>Mi Biblioteca Personal</h2>
+                <div id="library-content" class="audiobooks-grid"></div>
+            </section>
+
+            <section id="settings" class="section">
+                <h2>Configuración de Accesibilidad</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="playback-speed">Velocidad de Reproducción Predeterminada:</label>
+                        <select id="playback-speed" onchange="updateSettings()">
+                            <option value="0.5">0.5x (Muy lenta)</option>
+                            <option value="0.75">0.75x (Lenta)</option>
+                            <option value="1" selected>1x (Normal)</option>
+                            <option value="1.25">1.25x (Rápida)</option>
+                            <option value="1.5">1.5x (Muy rápida)</option>
+                            <option value="2">2x (Ultra rápida)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skip-time">Tiempo de Salto (segundos):</label>
+                        <select id="skip-time" onchange="updateSettings()">
+                            <option value="15">15 segundos</option>
+                            <option value="30" selected>30 segundos</option>
+                            <option value="60">60 segundos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="autoplay" onchange="updateSettings()">
+                        <label for="autoplay">Reproducir automáticamente al abrir audiolibro</label>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="notifications" onchange="updateSettings()" checked>
+                        <label for="notifications">Recibir notificaciones de progreso</label>
+                    </div>
+                    
+                    <button onclick="saveSettings()" class="btn btn-primary">Guardar Configuración</button>
+                </div>
+            </section>
+
+            
+            <div id="player" class="player" role="region" aria-label="Reproductor de audiolibros">
+                <div class="player-header">
+                    <div class="player-info">
+                        <h3 id="player-title">Título del Audiolibro</h3>
+                        <p id="player-author">Autor • Narrador</p>
+                    </div>
+                    <button id="close-player-btn" class="close-player-btn" onclick="closePlayer()" 
+                            aria-label="Cerrar reproductor" title="Cerrar reproductor">✕</button>
+                </div>
+                
+                <div class="player-controls">
+                    <button id="rewind-btn" class="player-btn" onclick="rewind()" 
+                            aria-label="Retroceder 30 segundos" title="Retroceder">⏪</button>
+                    <button id="play-pause-btn" class="player-btn play-pause-main" onclick="togglePlay()" 
+                            aria-label="Reproducir" title="Reproducir/Pausar">▶️</button>
+                    <button id="forward-btn" class="player-btn" onclick="forward()" 
+                            aria-label="Avanzar 30 segundos" title="Avanzar">⏩</button>
+                    <button id="speed-btn" class="player-btn" onclick="toggleSpeed()" 
+                            aria-label="Velocidad: 1x" title="Cambiar velocidad">1x</button>
+                </div>
+                
+                <div class="progress-container" role="progressbar" 
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                     aria-label="Progreso de reproducción">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                
+                <div class="time-display">
+                    <span id="current-time" aria-label="Tiempo transcurrido">0:00</span>
+                    <span id="total-time" aria-label="Duración total">0:00</span>
+                </div>
+            </div>
+
+           
+            <div id="messages" aria-live="polite" class="messages-container"></div>
+            
+          
+            <div id="modal" class="modal" role="dialog" aria-hidden="true">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modal-title">Título del Modal</h2>
+                        <button id="modal-close" class="modal-close" onclick="closeModal()" aria-label="Cerrar modal">✕</button>
+                    </div>
+                    <div id="modal-body" class="modal-body">
+                        Contenido del modal
+                    </div>
+                    <div id="modal-footer" class="modal-footer">
+                        <button onclick="closeModal()" class="btn btn-secondary">Cancelar</button>
+                        <button id="modal-confirm" class="btn btn-primary">Aceptar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+      <script src="js_script.js"></script>
+</body>
+</html>
